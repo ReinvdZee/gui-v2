@@ -54,13 +54,17 @@ ListItem {
 			? root.listItemComponent.showAccessLevel
 			: VenusOS.User_AccessType_User
 	property int writeAccessLevel: VenusOS.User_AccessType_Installer
-	readonly property bool userHasWriteAccess: Services.settings.canAccess(writeAccessLevel)
+	readonly property bool userHasWriteAccess: Services.settings.canAccess(writeAccessLevel) && !locked
 	readonly property bool userHasReadAccess: Services.settings.canAccess(showAccessLevel)
 
 	// Set to true if the user can interact with the control with the mouse or key presses.
 	// This is provided as a convenience for determining whether an item can be activated,
 	// according to some condition.
 	property bool interactive
+
+	// Set to true when the item is lockable and the settings are locked; see
+	// SystemSettings.settingsLocked.
+	property bool locked
 
 	// True if the control is currently interactive and able to provide write-type interactions.
 	// This is provided as a convenience for setting 'enabled' for child items.
@@ -84,8 +88,11 @@ ListItem {
 			if (root.toast) {
 				ToastModel.requestClose(root.toast)
 			}
-			//% "Setting locked for access level"
-			root.toast = Global.showToastNotification(VenusOS.Notification_Info, qsTrId("listItem_no_access"))
+			root.toast = Global.showToastNotification(VenusOS.Notification_Info, root.locked
+					//% "Locked by the installer"
+					? qsTrId("listItem_locked")
+					//% "Setting locked for access level"
+					: qsTrId("listItem_no_access"))
 			root._connectToastSignals()
 			return false
 		}

@@ -63,6 +63,7 @@ ListSetting {
 				down: root.clickable && (pressed || checked)
 				enabled: root.clickable && !root.readOnly
 				flat: root.readOnly
+				icon.source: root.locked ? "qrc:/images/icon_lock_24.svg" : ""
 				focusPolicy: Qt.NoFocus
 				onClicked: root.click()
 

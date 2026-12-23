@@ -905,6 +905,7 @@ set(VictronVenusOS_RESOURCES
     images/gauge_intro_7_matte_white.gif
     images/generator.svg
     images/grid.svg
+    images/icon_lock_24.svg
     images/icon_simlocked_32.svg
     images/icon_warning_24.svg
     images/icon_alarm_32.svg

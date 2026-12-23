@@ -30,13 +30,14 @@ ListButton {
 	text: Services.acInputs.currentLimitTypeToText(inputType)
 	secondaryText: Units.getCombinedDisplayText(VenusOS.Units_Amp, currentLimitItem.value)
 	interactive: limitAdjustable
+	locked: Services.settings.settingsLocked && currentLimitItem.properties.Lockable === 1
 	writeAccessLevel: VenusOS.User_AccessType_User
 
 	// When the button is not clickable, show a toast notification if the user clicks the item.
 	background: ListSettingBackground {
 		color: root.flat ? "transparent" : Theme.color_listItem_background
 		indicatorColor: root.backgroundIndicatorColor
-		focus: !root.limitAdjustable
+		focus: !root.clickable
 
 		KeyNavigationHighlight.active: root.activeFocus
 		Keys.onSpacePressed: limitFixedPressArea.clicked(null)
@@ -45,9 +46,13 @@ ListButton {
 			id: limitFixedPressArea
 
 			anchors.fill: parent
-			enabled: !root.limitAdjustable
+			enabled: !root.clickable
 			onClicked: {
-				Global.showToastNotification(VenusOS.Notification_Info, root._currentLimitNotAdjustableText())
+				if (root.limitAdjustable) {
+					root.checkWriteAccessLevel()
+				} else {
+					Global.showToastNotification(VenusOS.Notification_Info, root._currentLimitNotAdjustableText())
+				}
 			}
 		}
 	}
