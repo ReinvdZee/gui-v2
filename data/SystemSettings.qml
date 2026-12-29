@@ -68,8 +68,8 @@ QtObject {
 	readonly property bool animationEnabled: _animationEnabled.valid ? _animationEnabled.value : true
 
 	// True while an installer has locked the settings with VictronConnect. Lockable items are then
-	// read-only at every access level.
-	readonly property bool settingsLocked: _settingsLockState.value === 1
+	// read-only at every access level. Status: -1 no PIN set, 0 locked, N unlocked for N more seconds.
+	readonly property bool settingsLocked: _settingsLockStatus.value === 0
 
 	function canAccess(level) {
 		return accessLevel.valid && accessLevel.value >= level
@@ -487,8 +487,8 @@ QtObject {
 		uid: root.serviceUid + "/Settings/Gui2/OnBoarding"
 	}
 
-	readonly property VeQuickItem _settingsLockState: VeQuickItem {
-		uid: BackendConnection.serviceUidForType("platform") + "/SettingsLock/State"
+	readonly property VeQuickItem _settingsLockStatus: VeQuickItem {
+		uid: BackendConnection.serviceUidForType("platform") + "/SettingsLock/Status"
 	}
 
 	readonly property VeQuickItem _touchEnabled: VeQuickItem {
